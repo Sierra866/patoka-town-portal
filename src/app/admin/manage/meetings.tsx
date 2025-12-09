@@ -110,7 +110,7 @@ export default function ManageMeetings() {
 
         <div className="md:col-span-2">
           <label className="text-xs font-medium block mb-1">
-            YouTube Link (optional)
+            YouTube Link 
           </label>
           <input
             type="text"

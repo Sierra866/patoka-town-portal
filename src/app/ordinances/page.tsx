@@ -79,14 +79,14 @@ useEffect(() => {
         <h1 className="text-3xl font-bold tracking-tight text-gray-900">
           Ordinances Archive
         </h1>
-        <p className="text-gray-600 text-sm max-w-xl">
+        <p className="text-gray-600 text-md max-w-xl">
           Browse officially adopted town ordinances. Use filters to narrow results.
         </p>
       </header>
 
       {/* FILTER BAR */}
-      <div className="bg-white shadow-sm border border-gray-200 rounded-xl p-6 space-y-4">
-        <h2 className="text-sm font-semibold tracking-wide text-gray-700">
+      <div className="bg-white shadow-md border border-gray-200 rounded-xl p-6 space-y-4">
+        <h2 className="text-md font-semibold tracking-wide text-gray-700">
           Filters
         </h2>
 
@@ -94,7 +94,7 @@ useEffect(() => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="border rounded-lg px-3 py-2 text-sm w-full md:w-56"
+            className="border rounded-lg px-3 py-2 text-md w-full md:w-56"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -107,7 +107,7 @@ useEffect(() => {
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
-            className="border rounded-lg px-3 py-2 text-sm w-full md:w-48"
+            className="border rounded-lg px-3 py-2 text-md w-full md:w-48"
           >
             <option value="desc">Newest First</option>
             <option value="asc">Oldest First</option>
@@ -117,7 +117,7 @@ useEffect(() => {
             placeholder="Search by title…"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
-            className="border rounded-lg px-3 py-2 text-sm flex-1"
+            className="border rounded-lg px-3 py-2 text-md flex-1"
           />
         </div>
       </div>
@@ -134,7 +134,7 @@ useEffect(() => {
           {items.map((o) => (
             <div
               key={o.id}
-              className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition"
+              className="bg-white border border-gray-200 rounded-xl p-6 shadow-md hover:shadow-md transition"
             >
               <div className="flex flex-col md:flex-row justify-between gap-6">
                 <div className="space-y-1">
@@ -158,7 +158,7 @@ useEffect(() => {
                   )}
 
                   {o.summary && (
-                    <p className="text-sm text-gray-700 pt-2 max-w-2xl leading-relaxed">
+                    <p className="text-md text-gray-700 pt-2 max-w-2xl leading-relaxed">
                       {o.summary}
                     </p>
                   )}

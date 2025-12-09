@@ -12,43 +12,51 @@ type Alert = {
 
 export default function AlertsPage() {
   const [items, setItems] = useState<Alert[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
       const { data } = await supabase
         .from("alerts")
         .select("*")
-        .order("date", { ascending: false });
-
+        .order("date", { ascending: false }); 
       setItems((data as Alert[]) ?? []);
+      setLoading(false);
     })();
   }, []);
 
+  if (loading) return <p>Loading alerts...</p>;
+
   return (
-    <main className="page">
-      <h1 className="page-title">Alerts & Public Notices</h1>
+    <div className="space-y-4">
+      <h2 className="text-2xl font-bold text-amber-700">Town Alerts</h2>
 
-      {items.length === 0 ? (
-        <p className="text-muted">No active alerts.</p>
-      ) : (
-        <div className="stack-block">
-          {items.map((a) => (
-            <div key={a.id} className="card alert-item">
-              <h3 className="alert-title">{a.title}</h3>
-
-              <p className="alert-date">
-                {new Date(a.date).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </p>
-
-              <p className="alert-body">{a.content}</p>
-            </div>
-          ))}
-        </div>
+      {items.length === 0 && (
+        <p className="text-gray-500 text-sm">No alerts at this time.</p>
       )}
-    </main>
+
+      <div className="space-y-4">
+        {items.map((a) => (
+          <div
+            key={a.id}
+            className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded"
+          >
+            <h3 className="font-semibold">{a.title}</h3>
+
+            <p className="text-xs text-gray-500 mb-2">
+              {new Date(a.date).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </p>
+
+            <p className="text-sm text-gray-800 whitespace-pre-line">
+              {a.content}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

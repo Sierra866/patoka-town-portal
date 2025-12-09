@@ -1,97 +1,165 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
-import "./globals.css";
+import {
+  AlertTriangle,
+  FileText,
+  Video,
+  FileArchive,
+  Wrench,
+  Calendar,
+  FileCheck,
+} from "lucide-react";
 
 export default function HomePage() {
   return (
-    <main className="homepage">
-      {/* HERO */}
-      <section className="hero-wrapper">
-        {/* LEFT CONTENT */}
-        <div className="hero-content">
-          <h1 className="hero-title">Town of Patoka</h1>
+    <div className="space-y-16 pb-10">
 
-          <div className="hero-divider"></div>
+      {/* FEATURED AREAS */}
+      <section className="px-4 md:px-0 max-w-6xl mx-auto grid gap-12 md:grid-cols-3">
 
-          <p className="hero-description">
-            Serving residents with transparency, accessibility, and digital access
-            to town records, ordinances, council meetings, and public notices.
-          </p>
-
-          <div className="hero-buttons">
-            <Link href="/ordinances" className="primary-btn">
-              View Ordinances
-            </Link>
-
-            <Link href="/meetings" className="secondary-btn">
-              Watch Meetings
-            </Link>
+        {/* ALERTS */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <AlertTriangle className="w-5 h-5 text-amber-600" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Alerts & Notices
+            </h3>
           </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            View emergency alerts, boil advisories, street closures, and public communications.
+          </p>
+          <a
+            href="/alerts"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            View Alerts →
+          </a>
         </div>
 
-        {/* IMAGE */}
-        <div className="hero-image-container">
-          <div className="hero-image-glow"></div>
+        {/* ORDINANCES */}
 
-          <Image
-            src="/townofpatoka.png"
-            width={650}
-            height={450}
-            alt="Patoka Town Hall"
-            className="hero-image"
-          />
+           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <Calendar className="w-5 h-5 text-blue-600" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Meeting Calendar
+            </h3>
+          </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            View upcoming town council meetings and work sessions.
+          </p>
+          <a
+            href="/calendar"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            View Calendar →
+          </a>
         </div>
+       
+
+        {/* PAST MEETINGS */}
+           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <Wrench className="w-5 h-5 text-gray-700" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Utilities & Services
+            </h3>
+          </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            Water, sewer, trash, billing contacts, and emergency support.
+          </p>
+          <a
+            href="/utilities"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            View Services →
+          </a>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <Video className="w-5 h-5 text-blue-600" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Recorded Meetings Archive
+            </h3>
+          </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            Watch previous council meetings and archived video sessions.
+          </p>
+          <a
+            href="/meetings"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            View Meetings →
+          </a>
+        </div>
+
+        {/* MINUTES ARCHIVE */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <FileArchive className="w-5 h-5 text-green-700" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Minutes Archive
+            </h3>
+          </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            Access approved meeting minutes and official documentation.
+          </p>
+          <a
+            href="/minutes"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            View Minutes →
+          </a>
+        </div>
+
+        {/* UTILITIES & SERVICES */}
+     
+        {/* MEETING CALENDAR */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <FileText className="w-5 h-5 text-blue-600" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Town Ordinances
+            </h3>
+          </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            Browse adopted town ordinances by topic and legislative date.
+          </p>
+          <a
+            href="/ordinances"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            Explore Ordinances →
+          </a>
+        </div>
+
+        {/* FORMS & PERMITS */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-7 hover:shadow-md transition">
+          <div className="flex items-center gap-2 mb-2">
+            <FileCheck className="w-5 h-5 text-blue-800" />
+            <h3 className="text-xl font-semibold text-blue-900">
+              Forms & Permits
+            </h3>
+          </div>
+
+          <p className="text-gray-600 text-md leading-relaxed mb-4">
+            Download town forms such as permits, applications, and requests.
+          </p>
+          <a
+            href="/forms"
+            className="text-md font-medium text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            View Forms →
+          </a>
+        </div>
+
       </section>
 
-      {/* QUICK LINKS SECTION */}
-      <section className="quick-links-section">
-        <div className="quick-links-grid">
-          <Link href="/alerts" className="quick-card">
-            <h3 className="quick-card-title">Alerts & Notices</h3>
-            <p className="quick-card-desc">
-              Emergency alerts, boil advisories, closures, and official announcements.
-            </p>
-            <span className="quick-card-link">View Alerts →</span>
-          </Link>
-
-          <Link href="/ordinances" className="quick-card">
-            <h3 className="quick-card-title">Ordinances Archive</h3>
-            <p className="quick-card-desc">
-              Adopted regulations including zoning, utilities, public safety, and more.
-            </p>
-            <span className="quick-card-link">Browse Ordinances →</span>
-          </Link>
-
-          <Link href="/minutes" className="quick-card">
-            <h3 className="quick-card-title">Meetings & Minutes</h3>
-            <p className="quick-card-desc">
-              Access recorded council meetings, agendas, and published minutes.
-            </p>
-            <span className="quick-card-link">Access Records →</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* CONTACT SECTION */}
-      <section className="contact-section">
-        <div className="contact-card">
-          <h3 className="contact-title">Town Contact Info</h3>
-
-          <p className="contact-subtext">
-            Clerk-Treasurer Office • Monday – Friday, normal business hours.
-          </p>
-
-          <p className="contact-line">
-            Phone: <span className="contact-highlight">(812) 779-1304</span>
-          </p>
-
-          <p className="contact-line">
-            Email: <span className="contact-highlight">patokatownhall@yahoo.com</span>
-          </p>
-        </div>
-      </section>
-    </main>
+    </div>
   );
 }

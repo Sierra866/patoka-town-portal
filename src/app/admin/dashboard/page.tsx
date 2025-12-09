@@ -3,16 +3,23 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+
 import ManageOrdinances from "../manage/ordinances";
 import ManageMeetings from "../manage/meetings";
 import ManageMinutes from "../manage/minutes";
 import ManageAlerts from "../manage/alerts";
 
+/* ----------------------------------------------
+   Admin Dashboard Page
+---------------------------------------------- */
 export default function AdminDashboardPage() {
   const router = useRouter();
   const [checking, setChecking] = useState(true);
   const [email, setEmail] = useState("");
 
+  /* ----------------------------------------------
+     Auth Check
+  ---------------------------------------------- */
   useEffect(() => {
     (async () => {
       const { data } = await supabase.auth.getUser();
@@ -27,6 +34,9 @@ export default function AdminDashboardPage() {
     })();
   }, [router]);
 
+  /* ----------------------------------------------
+     Loading State
+  ---------------------------------------------- */
   if (checking) {
     return (
       <div className="flex justify-center items-center py-20">
@@ -35,44 +45,63 @@ export default function AdminDashboardPage() {
     );
   }
 
+  /* ----------------------------------------------
+     Main UI
+  ---------------------------------------------- */
   return (
     <div className="space-y-12">
-      {/* HEADER CARD */}
-      <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-3">
-        <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+      <DashboardHeader email={email} />
 
-        <p className="text-sm text-gray-500">
-          Logged in as: <span className="font-medium">{email}</span>
-        </p>
-      </div>
-
-      {/* MANAGEMENT SECTIONS */}
-      <Section title="Ordinances">
+      <DashboardSection title="Ordinances">
         <ManageOrdinances />
-      </Section>
+      </DashboardSection>
 
-      <Section title="Meetings">
+      <DashboardSection title="Meetings">
         <ManageMeetings />
-      </Section>
+      </DashboardSection>
 
-      <Section title="Minutes">
+      <DashboardSection title="Minutes">
         <ManageMinutes />
-      </Section>
+      </DashboardSection>
 
-      <Section title="Alerts">
+      <DashboardSection title="Alerts">
         <ManageAlerts />
-      </Section>
+      </DashboardSection>
     </div>
   );
 }
 
-function Section(props: { title: string; children: React.ReactNode }) {
+/* ----------------------------------------------
+   Dashboard Header
+---------------------------------------------- */
+function DashboardHeader({ email }: { email: string }) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-3">
+      <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+
+      <p className="text-sm text-gray-500">
+        Logged in as: <span className="font-medium">{email}</span>
+      </p>
+    </div>
+  );
+}
+
+/* ----------------------------------------------
+   Section Wrapper
+---------------------------------------------- */
+function DashboardSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-bold text-gray-900">{props.title}</h2>
+      <h2 className="text-xl font-bold text-gray-900">{title}</h2>
 
       <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        {props.children}
+        {children}
       </div>
     </section>
   );
